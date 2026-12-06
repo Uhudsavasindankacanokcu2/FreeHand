@@ -654,10 +654,11 @@ def first_user_text(d: Path) -> str:
             if isinstance(content, str):
                 text = content
             elif isinstance(content, list):
-                text = "".join(c.get("text", "") for c in content if isinstance(c, dict))
+                text = "".join(c["text"] for c in content if isinstance(c, dict) and isinstance(c.get("text"), str))
             else:
                 text = ""
-            return clip_title(text.rsplit("</context>", 1)[-1].strip().splitlines()[0]) if text.strip() else ""
+            text = text.rsplit("</context>", 1)[-1].strip()
+            return clip_title(text.splitlines()[0]) if text else ""
     return ""
 
 
